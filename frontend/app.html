@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OZT Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h2>OZT Dashboard</h2>
+            <div class="wallet-section">
+                <span id="walletAddress" class="wallet-address">Not Connected</span>
+                <button id="connectBtn" class="btn btn-secondary">Connect Wallet</button>
+            </div>
+        </header>
+
+        <div id="statusMessage" class="status-message hidden"></div>
+
+        <main class="dashboard-grid">
+            <!-- Token Info Section -->
+            <section class="card token-info">
+                <h3>Token Information</h3>
+                <p><strong>Name:</strong> <span id="tokenName">...</span></p>
+                <p><strong>Symbol:</strong> <span id="tokenSymbol">...</span></p>
+                <p><strong>Total Supply:</strong> <span id="totalSupply">...</span></p>
+                <p><strong>Owner:</strong> <span id="ownerAddress">...</span></p>
+                <hr>
+                <p class="balance-display"><strong>Your Balance:</strong> <span id="userBalance">...</span> OZT</p>
+            </section>
+
+            <!-- Transfer Section -->
+            <section class="card action-section">
+                <h3>Transfer Tokens</h3>
+                <div class="input-group">
+                    <label for="transferTo">Recipient Address</label>
+                    <input type="text" id="transferTo" placeholder="0x...">
+                </div>
+                <div class="input-group">
+                    <label for="transferAmount">Amount (OZT)</label>
+                    <input type="number" id="transferAmount" placeholder="0.0">
+                </div>
+                <button id="transferBtn" class="btn btn-primary">Send</button>
+            </section>
+
+            <!-- Approve Section -->
+            <section class="card action-section">
+                <h3>Approve Allowance</h3>
+                <div class="input-group">
+                    <label for="approveSpender">Spender Address</label>
+                    <input type="text" id="approveSpender" placeholder="0x...">
+                </div>
+                <div class="input-group">
+                    <label for="approveAmount">Amount (OZT)</label>
+                    <input type="number" id="approveAmount" placeholder="0.0">
+                </div>
+                <button id="approveBtn" class="btn btn-primary">Approve</button>
+            </section>
+
+            <!-- TransferFrom Section -->
+            <section class="card action-section">
+                <h3>Delegated Transfer (TransferFrom)</h3>
+                <div class="input-group">
+                    <label for="transferFromSender">From Address</label>
+                    <input type="text" id="transferFromSender" placeholder="0x...">
+                </div>
+                <div class="input-group">
+                    <label for="transferFromTo">To Address</label>
+                    <input type="text" id="transferFromTo" placeholder="0x...">
+                </div>
+                <div class="input-group">
+                    <label for="transferFromAmount">Amount (OZT)</label>
+                    <input type="number" id="transferFromAmount" placeholder="0.0">
+                </div>
+                <button id="transferFromBtn" class="btn btn-primary">TransferFrom</button>
+            </section>
+
+            <!-- Owner Mint Section -->
+            <section class="card action-section admin-section" id="mintSection" style="display: none;">
+                <h3>Mint Tokens (Owner Only)</h3>
+                <div class="input-group">
+                    <label for="mintTo">To Address</label>
+                    <input type="text" id="mintTo" placeholder="0x...">
+                </div>
+                <div class="input-group">
+                    <label for="mintAmount">Amount (OZT)</label>
+                    <input type="number" id="mintAmount" placeholder="0.0">
+                </div>
+                <button id="mintBtn" class="btn btn-danger">Mint</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.10.0/ethers.umd.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

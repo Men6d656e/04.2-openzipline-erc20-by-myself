@@ -15,9 +15,9 @@ contract OZTokenTest is Test {
         token = new OZToken(owner);
     }
 
-    function test_initialSupply() public view {
+    function test_InitialSupply() public view {
         uint256 ownerBalance = token.balanceOf(owner);
-        assertEq(ownerBalance, 1000000 * 10 * token.decimals());
+        assertEq(ownerBalance, 1000000 * 10 ** token.decimals());
         assertEq(token.totalSupply(), 1000000 * 10 ** token.decimals());
     }
 
@@ -28,10 +28,7 @@ contract OZTokenTest is Test {
         vm.stopPrank();
 
         assertEq(token.balanceOf(alice), 1000);
-        assertEq(
-            token.balanceOf(owner),
-            (1000000 * 10 * token.decimals()) - 1000
-        );
+        assertEq(token.balanceOf(owner), (1000000 * 10 ** token.decimals()) - 1000);
     }
 
     function test_ApproveAndTransferFrom() public {
@@ -40,9 +37,12 @@ contract OZTokenTest is Test {
 
         assertEq(token.allowance(owner, alice), 500);
 
-        vm.park(alice);
+        vm.prank(alice);
         bool success = token.transferFrom(owner, bob, 500);
         assertTrue(success);
+
+        assertEq(token.balanceOf(bob), 500);
+        assertEq(token.allowance(owner, alice), 0);
     }
 
     function test_MintAsOwner() public {
@@ -54,12 +54,7 @@ contract OZTokenTest is Test {
 
     function test_RevertMintAsNonOwner() public {
         vm.prank(alice);
-        vm.expectRevert(
-            abi.encodeWithSignature(
-                "OwnableUnauthorizedAccount(address)",
-                alice
-            )
-        );
+        vm.expectRevert(abi.encodeWithSignature("OwnableUnauthorizedAccount(address)", alice));
         token.mint(alice, 5000);
     }
 }
