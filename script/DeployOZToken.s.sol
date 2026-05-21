@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: SEE LICENSE IN LICENSE
-pragma solidity ^0.80.20;
+pragma solidity ^0.8.20;
 
 import {Script, console2} from "forge-std/Script.sol";
-import {OZTOKEN} from "../src/OZToken.sol";
+import {OZToken} from "../src/OZToken.sol";
 
 contract DeployOZToken is Script {
-    function run() public returns (OZTOKEN) {
+    function run() public returns (OZToken) {
         uint256 deployerPrivateKey = vm.envUint("PRIVATE_KEY");
         address deployerAddress = vm.addr(deployerPrivateKey);
 
@@ -16,7 +16,7 @@ contract DeployOZToken is Script {
 
         vm.startBroadcast(deployerPrivateKey);
 
-        OZTOKEN token = new OZTOKEN(deployerAddress);
+        OZToken token = new OZToken(deployerAddress);
 
         vm.stopBroadcast();
 

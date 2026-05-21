@@ -1,6 +1,6 @@
 const CONFIG = {
     // You should update this address after deploying the contract
-    CONTRACT_ADDRESS: "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    CONTRACT_ADDRESS: "0x6BA5204B855A0ae42dDe2AD2a566d6123873d1bE",
     ABI: [
         "function name() view returns (string)",
         "function symbol() view returns (string)",

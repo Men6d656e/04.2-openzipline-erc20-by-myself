@@ -88,6 +88,8 @@ To push to the live public testnet (Sepolia), create a `.env` file in the root d
 ```env
 SEPOLIA_RPC_URL="https://eth-sepolia.g.alchemy.com/v2/YOUR_ALCHEMY_KEY"
 PRIVATE_KEY="YOUR_WALLET_PRIVATE_KEY"
+ETHERSCAN_API_KEY="YOUR_ETHER_SCAN_API_KEY"
+
 ```
 Once configured, initiate the deployment (Note: This includes automatic Etherscan verification):
 ```bash
